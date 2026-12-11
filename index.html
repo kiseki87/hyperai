@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYPER AI PC 앱 내려받기</title>
+<style>
+  body{margin:0;background:#000;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;display:flex;justify-content:center}
+  main{max-width:560px;padding:48px 24px}
+  h1{font-size:26px;margin:0 0 8px}p{color:#b4b9c1;line-height:1.6;font-size:16px}
+  a.btn{display:block;text-align:center;background:#1e9bff;color:#06183d;font-weight:700;font-size:18px;padding:16px;border-radius:999px;text-decoration:none;margin:18px 0 10px}
+  a.sub{color:#7fd0ff;font-size:15px}
+  .box{background:#1c1c1e;border-radius:16px;padding:16px 18px;margin-top:22px;font-size:15px;line-height:1.65;color:#d9dce1}
+  .box b{color:#fff}
+</style>
+</head>
+<body>
+<main>
+  <h1>HYPER AI PC 앱</h1>
+  <p id="msg">이 PC에 맞는 설치 파일을 내려받고 있어요…</p>
+  <a class="btn" id="dl" href="#">내려받기</a>
+  <a class="sub" id="other" href="#"></a>
+  <div class="box" id="mac" hidden>
+    <b>Mac 설치</b><br>
+    ① 내려받은 HYPER-AI-mac.dmg를 두 번 클릭<br>
+    ② HYPER AI 아이콘을 응용 프로그램 폴더로 끌기<br>
+    ③ 응용 프로그램에서 HYPER AI 열기<br>
+    "확인되지 않은 개발자" 창이 뜨면: [완료] → 시스템 설정 › 개인정보 보호 및 보안 › 맨 아래 <b>[그래도 열기]</b> → Mac 암호 → [열기]<br>
+    (시험판이라 Apple 인증 전이에요. 처음 한 번만 그래요.)
+  </div>
+  <div class="box" id="win" hidden>
+    <b>Windows 설치</b><br>
+    ① 내려받은 HYPER-AI-Setup.exe 열기<br>
+    ② 파란 "Windows의 PC 보호" 창이 뜨면 <b>[추가 정보] → [실행]</b><br>
+    ③ [예] → [설치] → [마침]<br>
+    (시험판이라 Microsoft 인증 전이에요.)
+  </div>
+  <div class="box">
+    설치한 뒤 처음 열면 <b>폰과 같은 계정으로 로그인</b>하고, 폰의 HYPER AI › 원격 PC › PC 추가에서 PC 화면의 QR을 찍으면 연결돼요.
+  </div>
+</main>
+<script>
+  // 설치 파일은 늘 최신 릴리스의 고정 주소 — 사용자는 GitHub 화면을 보지 않는다.
+  var BASE = 'https://github.com/kiseki87/hyperai/releases/latest/download/';
+  var MAC = BASE + 'HYPER-AI-mac.dmg', WIN = BASE + 'HYPER-AI-Setup.exe';
+  var ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var isWin = /Win/i.test(plat) || /Windows/i.test(ua);
+  var isMac = !isWin && (/Mac/i.test(plat) || /Macintosh/i.test(ua)) && !/iPhone|iPad/i.test(ua) && !(navigator.maxTouchPoints > 1);
+  var WIN_READY = false; // Windows 설치 파일을 릴리스에 올리면 true로(없는 파일로 보내지 않게)
+  var q = new URLSearchParams(location.search).get('os');
+  if (q === 'mac') { isMac = true; isWin = false; } else if (q === 'win') { isWin = true; isMac = false; }
+  var dl = document.getElementById('dl'), other = document.getElementById('other'), msg = document.getElementById('msg');
+  if (isWin && !WIN_READY) {
+    msg.textContent = 'Windows용은 준비 중이에요. 지금은 Mac용만 받을 수 있어요.';
+    dl.href = MAC; dl.textContent = 'Mac용 내려받기';
+    other.hidden = true;
+  } else if (isMac || isWin) {
+    var url = isMac ? MAC : WIN;
+    dl.href = url;
+    dl.textContent = (isMac ? 'Mac' : 'Windows') + '용 내려받기';
+    if (isMac && !WIN_READY) { other.textContent = 'Windows용은 준비 중이에요'; other.removeAttribute('href'); }
+    else { other.href = isMac ? WIN : MAC; other.textContent = isMac ? 'Windows용이 필요하면 여기' : 'Mac용이 필요하면 여기'; }
+    document.getElementById(isMac ? 'mac' : 'win').hidden = false;
+    setTimeout(function () { location.href = url; }, 600);
+  } else {
+    msg.textContent = '이 페이지는 PC(Mac·Windows)에서 열어 주세요. 폰에서는 HYPER AI 앱 › 원격 PC › PC에 설치하기에서 링크를 PC로 보낼 수 있어요.';
+    dl.href = MAC; dl.textContent = 'Mac용 내려받기';
+    if (WIN_READY) { other.href = WIN; other.textContent = 'Windows용 내려받기'; }
+    else { other.textContent = 'Windows용은 준비 중이에요'; other.removeAttribute('href'); }
+  }
+</script>
+</body>
+</html>
