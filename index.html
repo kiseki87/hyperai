@@ -46,7 +46,7 @@
   var ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   var isWin = /Win/i.test(plat) || /Windows/i.test(ua);
   var isMac = !isWin && (/Mac/i.test(plat) || /Macintosh/i.test(ua)) && !/iPhone|iPad/i.test(ua) && !(navigator.maxTouchPoints > 1);
-  var WIN_READY = false; // Windows 설치 파일을 릴리스에 올리면 true로(없는 파일로 보내지 않게)
+  var WIN_READY = true; // Windows 설치 파일이 릴리스에 없으면 false로(없는 파일로 보내지 않게)
   var q = new URLSearchParams(location.search).get('os');
   if (q === 'mac') { isMac = true; isWin = false; } else if (q === 'win') { isWin = true; isMac = false; }
   var dl = document.getElementById('dl'), other = document.getElementById('other'), msg = document.getElementById('msg');
